@@ -347,7 +347,7 @@ Si necesitas cambiar credenciales sin tocar el código versionado, usa `config/c
 
 El informe imprimible está en [`docs/informe.html`](docs/informe.html) y también se incluye una versión ya generada en [`docs/Informe-BookManager.pdf`](docs/Informe-BookManager.pdf). La lista de tareas pendientes para la entrega está en [`docs/CHECKLIST-ENTREGA.md`](docs/CHECKLIST-ENTREGA.md).
 
-El PDF contiene espacios entre corchetes para tu nombre, matrícula, URL pública y las capturas del panel de InfinityFree. Edita el HTML, reemplaza esos datos y vuelve a generar el PDF.
+El PDF contiene espacios entre corchetes para tu matrícula, el docente, la URL pública y las capturas del panel de InfinityFree. Edita el HTML, reemplaza esos datos y vuelve a generar el PDF.
 
 Para generar el PDF:
 
@@ -356,7 +356,7 @@ Para generar el PDF:
 3. Destino: **Guardar como PDF**.
 4. Márgenes: predeterminados; activa **Gráficos de fondo**.
 
-Antes de imprimir, reemplaza los espacios entre corchetes con tu nombre, la URL pública y las capturas del panel de InfinityFree.
+Antes de imprimir, reemplaza los espacios entre corchetes con tu matrícula, el docente, la URL pública y las capturas del panel de InfinityFree.
 
 Capturas incluidas:
 
