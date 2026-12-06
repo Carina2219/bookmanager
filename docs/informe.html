@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe BookManager · Proyecto Final</title>
+<style>
+    :root {
+        --ink: #1e293b;
+        --muted: #64748b;
+        --primary: #4f46e5;
+        --border: #dbe2ee;
+        --soft: #f5f7fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: #e9edf5;
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.55;
+    }
+
+    .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 10mm;
+        padding: 16mm 17mm 14mm;
+        background: #fff;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+        position: relative;
+    }
+
+    h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+    p { margin: 0 0 3.5mm; }
+    ul { margin: 0 0 3.5mm; padding-left: 5mm; }
+    li { margin-bottom: 1.2mm; }
+    code {
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: #eef2ff;
+        color: #3730a3;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: .9em;
+    }
+
+    .cover-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 5mm;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 3mm;
+        font-weight: 800;
+        font-size: 13pt;
+        letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+        width: 11mm;
+        height: 11mm;
+        display: grid;
+        place-items: center;
+        border-radius: 3mm;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+        font-size: 15pt;
+        font-weight: 800;
+    }
+
+    .cover-top small {
+        color: var(--muted);
+        text-align: right;
+        font-size: 8.5pt;
+    }
+
+    .cover-main {
+        padding: 18mm 0 8mm;
+    }
+
+    .kicker {
+        display: inline-block;
+        margin-bottom: 4mm;
+        padding: 1.5mm 4mm;
+        border-radius: 999px;
+        background: #eef2ff;
+        color: #4338ca;
+        font-size: 8pt;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .cover-main h1 {
+        max-width: 150mm;
+        font-size: 30pt;
+        letter-spacing: -.04em;
+        color: #111827;
+    }
+
+    .cover-main .subtitle {
+        max-width: 150mm;
+        margin-top: 4mm;
+        color: var(--muted);
+        font-size: 12pt;
+    }
+
+    .meta-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm 10mm;
+        margin: 8mm 0;
+        padding: 6mm;
+        border: 1px solid var(--border);
+        border-radius: 4mm;
+        background: #fafbff;
+    }
+
+    .meta-grid dt {
+        margin: 0 0 1mm;
+        color: var(--muted);
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .meta-grid dd {
+        margin: 0;
+        font-weight: 600;
+        font-size: 9.5pt;
+    }
+
+    .screenshot {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 3mm;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, .08);
+    }
+
+    .visual {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 3mm;
+        background: #fff;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, .08);
+    }
+
+    .visual img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+        object-position: top left;
+    }
+
+    .h-cover { height: 78mm; }
+    .h-list  { height: 92mm; }
+    .h-side  { height: 52mm; }
+
+    .caption {
+        margin-top: 2mm;
+        color: var(--muted);
+        font-size: 8pt;
+        text-align: center;
+    }
+
+    .page h2 {
+        margin-bottom: 4mm;
+        padding-bottom: 2.5mm;
+        border-bottom: 2px solid var(--primary);
+        font-size: 17pt;
+        letter-spacing: -.03em;
+    }
+
+    .page h2 .num {
+        color: #a5b4fc;
+        font-weight: 800;
+        margin-right: 2mm;
+    }
+
+    .page h3 {
+        margin: 5mm 0 2.5mm;
+        font-size: 11.5pt;
+    }
+
+    .page-footer {
+        position: absolute;
+        left: 17mm;
+        right: 17mm;
+        bottom: 7mm;
+        display: flex;
+        justify-content: space-between;
+        padding-top: 2.5mm;
+        border-top: 1px solid var(--border);
+        color: #94a3b8;
+        font-size: 7.5pt;
+    }
+
+    .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6mm;
+    }
+
+    .box {
+        padding: 4mm;
+        border: 1px solid var(--border);
+        border-radius: 3mm;
+        background: var(--soft);
+    }
+
+    .box h4 {
+        margin-bottom: 2mm;
+        color: #3730a3;
+        font-size: 9.5pt;
+    }
+
+    .box p, .box ul {
+        margin-bottom: 0;
+        font-size: 8.8pt;
+    }
+
+    .tree {
+        margin: 0;
+        padding: 4mm;
+        border-radius: 3mm;
+        background: #0f172a;
+        color: #cbd5e1;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 7.8pt;
+        line-height: 1.55;
+        white-space: pre;
+        overflow: hidden;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 3mm 0 4mm;
+        font-size: 8.6pt;
+    }
+
+    th {
+        padding: 2mm 2.5mm;
+        background: #eef2ff;
+        color: #3730a3;
+        text-align: left;
+        font-size: 7.5pt;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    th, td {
+        border: 1px solid var(--border);
+        vertical-align: top;
+    }
+
+    td {
+        padding: 2mm 2.5mm;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 1mm 2.5mm;
+        border-radius: 2mm;
+        background: #ecfdf5;
+        color: #047857;
+        font-size: 7.5pt;
+        font-weight: 700;
+    }
+
+    .evidence-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5mm;
+        margin: 4mm 0;
+    }
+
+    .evidence {
+        min-height: 35mm;
+        display: grid;
+        place-items: center;
+        padding: 4mm;
+        border: 2px dashed #cbd5e1;
+        border-radius: 3mm;
+        background: #fafbff;
+        color: #94a3b8;
+        font-size: 8pt;
+        text-align: center;
+    }
+
+    .url-box {
+        margin: 4mm 0;
+        padding: 4mm;
+        border-radius: 3mm;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        color: #3730a3;
+        font-weight: 700;
+        text-align: center;
+        font-size: 10pt;
+    }
+
+    .note {
+        padding: 3.5mm 4mm;
+        border-left: 3px solid var(--primary);
+        background: #f8faff;
+        color: #475569;
+        font-size: 8.8pt;
+    }
+
+    .checklist {
+        list-style: none;
+        padding: 0;
+    }
+
+    .checklist li {
+        padding-left: 6mm;
+        position: relative;
+    }
+
+    .checklist li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #047857;
+        font-weight: 800;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    @media print {
+        body { background: #fff; }
+        .page {
+            height: 296mm;
+            min-height: 0;
+            margin: 0;
+            overflow: hidden;
+            box-shadow: none;
+            page-break-after: always;
+            break-after: page;
+        }
+        .page:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- ================= PÁGINA 1 ================= -->
+<section class="page">
+    <div class="cover-top">
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>BookManager</span>
+        </div>
+        <small>
+            Proyecto Final Individual<br>
+            CRUD · Conexión y consulta de bases de datos
+        </small>
+    </div>
+
+    <div class="cover-main">
+        <span class="kicker">PHP 8 · PDO · MySQL · Bootstrap 5</span>
+        <h1>Sistema de gestión de librería BookManager</h1>
+        <p class="subtitle">
+            Aplicación web orientada a objetos para administrar el catálogo de títulos
+            y la red de tiendas de una librería, desplegada en InfinityFree.
+        </p>
+    </div>
+
+    <dl class="meta-grid">
+        <div>
+            <dt>Estudiante</dt>
+            <dd>Carina Bodre</dd>
+        </div>
+        <div>
+            <dt>Matrícula</dt>
+            <dd>[Escribe tu matrícula]</dd>
+        </div>
+        <div>
+            <dt>Asignatura</dt>
+            <dd>CRUD, conexión y consulta de bases de datos</dd>
+        </div>
+        <div>
+            <dt>Docente</dt>
+            <dd>[Nombre del docente]</dd>
+        </div>
+        <div>
+            <dt>Fecha</dt>
+            <dd>06/12/2026</dd>
+        </div>
+        <div>
+            <dt>URL pública</dt>
+            <dd>[https://tu-sitio.rf.gd]</dd>
+        </div>
+    </dl>
+
+    <div class="visual h-cover">
+        <img src="assets/01-dashboard.png" alt="Panel de control de BookManager">
+    </div>
+    <p class="caption">Figura 1. Panel de control con estadísticas del catálogo y accesos rápidos.</p>
+
+    <div class="page-footer">
+        <span>BookManager · Informe del proyecto</span>
+        <span>Página 1</span>
+    </div>
+</section>
+
+<!-- ================= PÁGINA 2 ================= -->
+<section class="page">
+    <h2><span class="num">01</span> Arquitectura y programación orientada a objetos</h2>
+
+    <p>
+        El proyecto aplica una separación por capas: la configuración y la conexión viven en
+        <code>config/</code>, la lógica de negocio en <code>models/</code> y la presentación en
+        <code>views/</code>. Las vistas nunca escriben SQL: solo incluyen el modelo, invocan sus
+        métodos y muestran los datos con Bootstrap 5.
+    </p>
+
+    <div class="two-col">
+        <div>
+            <h3>Flujo de una petición</h3>
+            <p>
+                Cada página carga <code>includes/bootstrap.php</code>, que inicia la sesión,
+                detecta el entorno local o remoto, carga la configuración, crea la conexión PDO
+                y deja disponible la variable <code>$db</code> para los modelos.
+            </p>
+            <p>
+                Después se instancia el modelo correspondiente
+                (<code>new Tienda($db)</code> o <code>new Titulo($db)</code>), se ejecutan las
+                operaciones y se redirige con el patrón Post/Redirect/Get.
+            </p>
+        </div>
+        <div>
+            <pre class="tree">bookmanager/
+├── assets/          CSS y JS del dashboard
+├── config/
+│   ├── config.php   Entorno y credenciales
+│   └── database.php Clase Database (PDO)
+├── models/
+│   ├── Tienda.php   CRUD de tiendas
+│   └── Titulo.php   CRUD de títulos
+├── views/
+│   ├── tiendas/     index, crear, editar, eliminar
+│   └── titulos/     index, crear, editar, eliminar
+├── includes/        header, footer, bootstrap, helpers
+└── index.php        Dashboard principal</pre>
+        </div>
+    </div>
+
+    <h3>Clases principales</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 22%;">Clase</th>
+                <th>Responsabilidad</th>
+                <th style="width: 34%;">Detalles de POO</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Database</strong></td>
+                <td>Crear y devolver una conexión PDO reutilizable hacia MySQL.</td>
+                <td>Clase <code>final</code>, propiedades privadas, constructor con configuración y método <code>getConnection()</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Tienda</strong></td>
+                <td>CRUD, búsqueda, validación y conteo de la red de tiendas.</td>
+                <td>Propiedades privadas, constructor con <code>PDO</code>, getters, <code>validar()</code>, <code>create()</code>, <code>update()</code> y <code>delete()</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Titulo</strong></td>
+                <td>CRUD de libros, relación con editoriales y estadísticas del catálogo.</td>
+                <td>Encapsulamiento, validación de precio/total de ventas/ID único y método <code>getPublicadores()</code> para el select.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Seguridad implementada</h3>
+    <div class="two-col">
+        <div class="box">
+            <h4>Consultas preparadas</h4>
+            <p>
+                Todas las consultas usan <code>prepare()</code> y <code>execute()</code> con
+                parámetros nombrados. No se concatenan datos del usuario en el SQL. Además,
+                <code>PDO::ATTR_EMULATE_PREPARES</code> está desactivado.
+            </p>
+        </div>
+        <div class="box">
+            <h4>Validación y CSRF</h4>
+            <p>
+                Los modelos validan campos obligatorios, precios y totales de ventas no negativos,
+                contrato 0/1, fechas e IDs únicos. Cada formulario POST incluye un token CSRF y la
+                salida se escapa con <code>htmlspecialchars()</code>.
+            </p>
+        </div>
+    </div>
+
+    <p class="note">
+        Las credenciales reales de producción se mantienen en <code>config/config.local.php</code>,
+        excluido mediante <code>.gitignore</code>. El repositorio solo contiene valores de ejemplo.
+    </p>
+
+    <div class="page-footer">
+        <span>BookManager · Informe del proyecto</span>
+        <span>Página 2</span>
+    </div>
+</section>
+
+<!-- ================= PÁGINA 3 ================= -->
+<section class="page">
+    <h2><span class="num">02</span> Funcionalidades y evidencias del CRUD</h2>
+
+    <p>
+        Los dos módulos permiten crear, listar, buscar, editar y eliminar registros. Las
+        operaciones exitosas muestran un mensaje flash y vuelven al listado, mientras que los
+        errores de validación se muestran junto al campo correspondiente.
+    </p>
+
+    <div class="visual h-list">
+        <img src="assets/03-titulos.png" alt="Listado de títulos">
+    </div>
+    <p class="caption">Figura 2. Catálogo de títulos con búsqueda, precio, editorial y acciones de edición/eliminación.</p>
+
+    <div class="two-col" style="margin-top: 3mm;">
+        <div>
+            <div class="visual h-side">
+                <img src="assets/02-tiendas.png" alt="Listado de tiendas">
+            </div>
+            <p class="caption">Figura 3. CRUD de tiendas.</p>
+        </div>
+        <div>
+            <div class="visual h-side">
+                <img src="assets/04-titulo-crear.png" alt="Formulario de título">
+            </div>
+            <p class="caption">Figura 4. Select de editoriales cargado desde <code>publicadores</code>.</p>
+        </div>
+    </div>
+
+    <h3>Validaciones comprobadas</h3>
+    <ul class="checklist">
+        <li>El nombre de la tienda y la dirección no pueden quedar vacíos.</li>
+        <li>El precio y el avance no aceptan valores negativos.</li>
+        <li>El total de ventas debe ser numérico y no negativo.</li>
+        <li>El contrato solo admite los valores 0 o 1.</li>
+        <li>El ID del título debe ser único y no se puede modificar al editar.</li>
+        <li>La editorial seleccionada debe existir en la tabla <code>publicadores</code>.</li>
+        <li>La fecha de publicación se valida con <code>DateTime</code>.</li>
+    </ul>
+
+    <div class="page-footer">
+        <span>BookManager · Informe del proyecto</span>
+        <span>Página 3</span>
+    </div>
+</section>
+
+<!-- ================= PÁGINA 4 ================= -->
+<section class="page">
+    <h2><span class="num">03</span> Despliegue en InfinityFree y conclusiones</h2>
+
+    <p>
+        La base de datos se creó en el panel de InfinityFree y se importó el archivo
+        <code>dblibreria_infinityfree.sql</code> desde phpMyAdmin. Los archivos se subieron a
+        <code>htdocs</code> y las credenciales remotas se configuraron en
+        <code>config/config.local.php</code>. La aplicación detecta automáticamente el entorno
+        de producción y utiliza la conexión remota.
+    </p>
+
+    <h3>URL pública del proyecto</h3>
+    <div class="url-box">[https://tu-sitio.rf.gd]</div>
+
+    <h3>Evidencias del servidor</h3>
+    <div class="evidence-grid">
+        <div class="evidence">
+            [Pega aquí la captura de MySQL Databases / Vista Panel de InfinityFree]
+        </div>
+        <div class="evidence">
+            [Pega aquí la captura de phpMyAdmin con las tablas importadas]
+        </div>
+    </div>
+    <div class="evidence-grid" style="grid-template-columns: 1fr;">
+        <div class="evidence" style="min-height: 28mm;">
+            [Pega aquí la captura del sitio público funcionando con la URL visible]
+        </div>
+    </div>
+
+    <h3>Pasos realizados</h3>
+    <table>
+        <tbody>
+            <tr>
+                <td style="width: 8%;"><strong>1</strong></td>
+                <td>Creación de la cuenta y del sitio con subdominio gratuito.</td>
+            </tr>
+            <tr>
+                <td><strong>2</strong></td>
+                <td>Creación de la base de datos remota y anotación de host, usuario y contraseña.</td>
+            </tr>
+            <tr>
+                <td><strong>3</strong></td>
+                <td>Importación de las tablas <code>publicadores</code>, <code>tiendas</code> y <code>titulos</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>4</strong></td>
+                <td>Configuración de credenciales remotas y carga de archivos en <code>htdocs</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>5</strong></td>
+                <td>Prueba de creación, edición y eliminación de registros en producción.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Conclusión</h3>
+    <p>
+        BookManager demuestra la integración de una aplicación PHP con una base de datos MySQL
+        real, aplicando programación orientada a objetos, encapsulamiento, PDO con sentencias
+        preparadas y una interfaz administrativa responsive. El despliegue en InfinityFree
+        confirma que el proyecto funciona fuera del entorno local y que las credenciales pueden
+        gestionarse de forma segura.
+    </p>
+
+    <div class="page-footer">
+        <span>BookManager · Informe del proyecto</span>
+        <span>Página 4</span>
+    </div>
+</section>
+
+</body>
+</html>

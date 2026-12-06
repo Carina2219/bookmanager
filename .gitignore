@@ -1,0 +1,12 @@
+# Credenciales privadas (no subir a GitHub)
+config/config.local.php
+
+# Logs y archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Configuración del editor
+.idea/
+.vscode/
