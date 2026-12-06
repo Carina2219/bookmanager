@@ -2,6 +2,8 @@
 
 Sistema de gestión de librería desarrollado con **PHP 8 orientado a objetos**, **PDO** y **MySQL**, con una interfaz de dashboard basada en **Bootstrap 5**.
 
+**Sitio publicado:** <https://bookmanager-carina.infinityfreeapp.com>
+
 Administra dos módulos principales:
 
 - **Tiendas**: red de distribución de la librería.
@@ -31,7 +33,7 @@ Administra dos módulos principales:
 
 | Capa          | Tecnología                                  |
 | ------------- | ------------------------------------------- |
-| Backend       | PHP 8.1+ (probado con PHP 8.3)              |
+| Backend       | PHP 8.1+ (probado con PHP 8.4 en InfinityFree) |
 | Base de datos | MySQL / MariaDB (XAMPP)                     |
 | Acceso a datos| PDO con sentencias preparadas               |
 | Frontend      | Bootstrap 5.3 + Bootstrap Icons             |
@@ -227,6 +229,13 @@ La base incluye además las tablas del esquema clásico de librería (`autores`,
 
 ## Despliegue en InfinityFree
 
+El proyecto está desplegado y probado en:
+
+- **URL pública:** <https://bookmanager-carina.infinityfreeapp.com>
+- **Servidor:** InfinityFree con PHP 8.4 y MySQL.
+- **Base remota:** importada desde `database/dblibreria_infinityfree.sql`.
+- **Credenciales:** en `config/config.local.php`, fuera de Git.
+
 ### 1. Crear la cuenta y el sitio
 
 1. Regístrate en <https://infinityfree.net>.
@@ -345,24 +354,22 @@ Si necesitas cambiar credenciales sin tocar el código versionado, usa `config/c
 
 ## Documentación
 
-El informe imprimible está en [`docs/informe.html`](docs/informe.html) y también se incluye una versión ya generada en [`docs/Informe-BookManager.pdf`](docs/Informe-BookManager.pdf). La lista de tareas pendientes para la entrega está en [`docs/CHECKLIST-ENTREGA.md`](docs/CHECKLIST-ENTREGA.md).
+El informe final está en [`docs/informe.html`](docs/informe.html) y en [`docs/Informe-BookManager.pdf`](docs/Informe-BookManager.pdf) (3 páginas). La lista de comprobación de la entrega está en [`docs/CHECKLIST-ENTREGA.md`](docs/CHECKLIST-ENTREGA.md).
 
-El PDF contiene espacios entre corchetes para tu matrícula, el docente, la URL pública y las capturas del panel de InfinityFree. Edita el HTML, reemplaza esos datos y vuelve a generar el PDF.
+El PDF incluye los datos del estudiante, la URL pública y capturas reales del sitio desplegado en InfinityFree.
 
-Para generar el PDF:
+Para regenerar el PDF:
 
 1. Abre `docs/informe.html` en Chrome.
 2. Pulsa `Ctrl + P`.
 3. Destino: **Guardar como PDF**.
 4. Márgenes: predeterminados; activa **Gráficos de fondo**.
 
-Antes de imprimir, reemplaza los espacios entre corchetes con tu matrícula, el docente, la URL pública y las capturas del panel de InfinityFree.
-
 Capturas incluidas:
 
 | Archivo | Contenido |
 | ------- | --------- |
-| `docs/assets/01-dashboard.png` | Dashboard principal |
+| `docs/assets/01-dashboard.png` | Dashboard principal (local) |
 | `docs/assets/02-tiendas.png` | Listado de tiendas |
 | `docs/assets/03-titulos.png` | Listado de títulos |
 | `docs/assets/04-titulo-crear.png` | Formulario de título con select de editorial |
@@ -370,6 +377,9 @@ Capturas incluidas:
 | `docs/assets/06-titulo-editar.png` | Edición de título |
 | `docs/assets/07-eliminar.png` | Confirmación de eliminación |
 | `docs/assets/08-responsive.png` | Vista responsive en móvil |
+| `docs/assets/09-remote-dashboard.png` | Dashboard en producción |
+| `docs/assets/10-remote-tiendas.png` | Tiendas en producción |
+| `docs/assets/11-remote-titulos.png` | Títulos en producción |
 
 ---
 
@@ -381,11 +391,13 @@ Capturas incluidas:
 | **Seguridad PDO (3)** | Todas las consultas usan `prepare()` + `execute()`; no hay variables concatenadas en SQL. |
 | **CRUD funcional (5)** | Las 4 operaciones funcionan en tiendas y títulos, con redirecciones y mensajes flash. |
 | **Interfaz (2)** | Dashboard Bootstrap 5, sidebar funcional, tablas y formularios ordenados. |
-| **Despliegue y entrega (5)** | Guía de InfinityFree, SQL de producción, informe con capturas y repositorio. |
+| **Despliegue y entrega (5)** | Sitio funcionando en InfinityFree, SQL de producción, informe con capturas y repositorio. |
 
 ---
 
 ## Créditos
 
-Proyecto Final Individual — **CRUD, conexión y consulta de bases de datos**  
+Proyecto Final Individual — **Lenguaje de Programación IV**  
+Estudiante: **Carina Bodre Velázquez** · Matrícula: **100697366**  
+Docente: **Daniel Isaías Parra Bido** · UASD  
 BookManager · PHP + PDO + MySQL + Bootstrap 5

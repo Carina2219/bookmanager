@@ -297,6 +297,15 @@
         color: #94a3b8;
         font-size: 8pt;
         text-align: center;
+        overflow: hidden;
+    }
+
+    .evidence img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 2mm;
     }
 
     .url-box {
@@ -337,6 +346,18 @@
         font-weight: 800;
     }
 
+    .checklist.compact {
+        columns: 2;
+        column-gap: 10mm;
+        font-size: 8.8pt;
+        margin-bottom: 2mm;
+    }
+
+    .checklist.compact li {
+        break-inside: avoid;
+        margin-bottom: 1mm;
+    }
+
     @page {
         size: A4;
         margin: 0;
@@ -370,8 +391,8 @@
             <span>BookManager</span>
         </div>
         <small>
-            Proyecto Final Individual<br>
-            CRUD · Conexión y consulta de bases de datos
+            UASD · Proyecto Final Individual<br>
+            Lenguaje de Programación IV
         </small>
     </div>
 
@@ -387,19 +408,19 @@
     <dl class="meta-grid">
         <div>
             <dt>Estudiante</dt>
-            <dd>Carina Bodre</dd>
+            <dd>Carina Bodre Velázquez</dd>
         </div>
         <div>
             <dt>Matrícula</dt>
-            <dd>[Escribe tu matrícula]</dd>
+            <dd>100697366</dd>
         </div>
         <div>
             <dt>Asignatura</dt>
-            <dd>CRUD, conexión y consulta de bases de datos</dd>
+            <dd>Lenguaje de Programación IV</dd>
         </div>
         <div>
             <dt>Docente</dt>
-            <dd>[Nombre del docente]</dd>
+            <dd>Daniel Isaías Parra Bido</dd>
         </div>
         <div>
             <dt>Fecha</dt>
@@ -407,7 +428,7 @@
         </div>
         <div>
             <dt>URL pública</dt>
-            <dd>Pendiente de publicar</dd>
+            <dd>bookmanager-carina.infinityfreeapp.com</dd>
         </div>
     </dl>
 
@@ -525,119 +546,70 @@
 
 <!-- ================= PÁGINA 3 ================= -->
 <section class="page">
-    <h2><span class="num">02</span> Funcionalidades y evidencias del CRUD</h2>
+    <h2><span class="num">02</span> Funcionalidades, despliegue y conclusiones</h2>
 
     <p>
-        Los dos módulos permiten crear, listar, buscar, editar y eliminar registros. Las
-        operaciones exitosas muestran un mensaje flash y vuelven al listado, mientras que los
-        errores de validación se muestran junto al campo correspondiente.
+        Los módulos de tiendas y títulos permiten crear, listar, buscar, editar y eliminar
+        registros. Cada operación se valida en el servidor, se protege con un token CSRF y se
+        confirma con un mensaje flash. La misma aplicación fue publicada en InfinityFree con
+        PHP 8.4 y MySQL, y se probó con altas, ediciones y bajas reales en producción.
     </p>
 
-    <div class="visual h-list">
-        <img src="assets/03-titulos.png" alt="Listado de títulos">
-    </div>
-    <p class="caption">Figura 2. Catálogo de títulos con búsqueda, precio, editorial y acciones de edición/eliminación.</p>
-
-    <div class="two-col" style="margin-top: 3mm;">
-        <div>
-            <div class="visual h-side">
-                <img src="assets/02-tiendas.png" alt="Listado de tiendas">
-            </div>
-            <p class="caption">Figura 3. CRUD de tiendas.</p>
+    <div class="evidence-grid" style="grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 3mm;">
+        <div class="evidence" style="min-height: 30mm;">
+            <img src="assets/09-remote-dashboard-crop.png" alt="Panel de BookManager en producción">
         </div>
-        <div>
-            <div class="visual h-side">
-                <img src="assets/04-titulo-crear.png" alt="Formulario de título">
-            </div>
-            <p class="caption">Figura 4. Select de editoriales cargado desde <code>publicadores</code>.</p>
+        <div class="evidence" style="min-height: 30mm;">
+            <img src="assets/10-remote-tiendas-crop.png" alt="Tiendas en producción">
+        </div>
+        <div class="evidence" style="min-height: 30mm;">
+            <img src="assets/11-remote-titulos-crop.png" alt="Títulos en producción">
         </div>
     </div>
+    <p class="caption">
+        Figuras 2–4. Dashboard, tiendas y títulos funcionando en
+        <strong>bookmanager-carina.infinityfreeapp.com</strong>.
+    </p>
 
     <h3>Validaciones comprobadas</h3>
-    <ul class="checklist">
-        <li>El nombre de la tienda y la dirección no pueden quedar vacíos.</li>
-        <li>El precio y el avance no aceptan valores negativos.</li>
-        <li>El total de ventas debe ser numérico y no negativo.</li>
-        <li>El contrato solo admite los valores 0 o 1.</li>
-        <li>El ID del título debe ser único y no se puede modificar al editar.</li>
-        <li>La editorial seleccionada debe existir en la tabla <code>publicadores</code>.</li>
-        <li>La fecha de publicación se valida con <code>DateTime</code>.</li>
+    <ul class="checklist compact">
+        <li>Nombre de tienda y dirección no vacíos.</li>
+        <li>Precio y avance no negativos.</li>
+        <li>Total de ventas numérico y no negativo.</li>
+        <li>Contrato limitado a 0 o 1.</li>
+        <li>ID de título único e inmutable al editar.</li>
+        <li>Editorial existente en <code>publicadores</code>.</li>
+        <li>Fecha de publicación validada con <code>DateTime</code>.</li>
+        <li>Token CSRF verificado en cada POST.</li>
     </ul>
+
+    <h3>Pruebas realizadas en producción</h3>
+    <ul class="checklist compact">
+        <li>Alta, edición y baja de una tienda.</li>
+        <li>Alta, edición y baja de un título.</li>
+        <li>Rechazo de precio negativo.</li>
+        <li>Rechazo de POST sin token CSRF.</li>
+        <li>Conteos restaurados: 7 tiendas, 18 títulos y 3 editoriales.</li>
+    </ul>
+
+    <h3>Despliegue y URL pública</h3>
+    <div class="url-box">https://bookmanager-carina.infinityfreeapp.com</div>
+    <p class="note">
+        Base remota importada desde <code>dblibreria_infinityfree.sql</code>, archivos subidos a
+        <code>htdocs</code> y credenciales aisladas en <code>config/config.local.php</code>.
+        Código fuente: <strong>github.com/Carina2219/bookmanager</strong>
+    </p>
+
+    <h3>Conclusión</h3>
+    <p>
+        BookManager integra PHP orientado a objetos, PDO con sentencias preparadas y MySQL en una
+        aplicación real. El despliegue en InfinityFree confirma el funcionamiento del CRUD fuera
+        del entorno local y el uso de una configuración segura para producción.
+    </p>
 
     <div class="page-footer">
         <span>BookManager · Informe del proyecto</span>
         <span>Página 3</span>
-    </div>
-</section>
-
-<!-- ================= PÁGINA 4 ================= -->
-<section class="page">
-    <h2><span class="num">03</span> Despliegue en InfinityFree y conclusiones</h2>
-
-    <p>
-        El proyecto quedó preparado para publicarse en InfinityFree: la base de datos se
-        importa desde <code>dblibreria_infinityfree.sql</code> en phpMyAdmin, los archivos se
-        suben a <code>htdocs</code> y las credenciales remotas se configuran en
-        <code>config/config.local.php</code>. La aplicación detecta automáticamente el entorno
-        de producción y utiliza la conexión remota.
-    </p>
-
-    <h3>URL pública del proyecto</h3>
-    <div class="url-box">Pendiente de publicar en InfinityFree</div>
-
-    <h3>Evidencias del servidor</h3>
-    <div class="evidence-grid">
-        <div class="evidence">
-            [Pega aquí la captura de MySQL Databases / Vista Panel de InfinityFree]
-        </div>
-        <div class="evidence">
-            [Pega aquí la captura de phpMyAdmin con las tablas importadas]
-        </div>
-    </div>
-    <div class="evidence-grid" style="grid-template-columns: 1fr;">
-        <div class="evidence" style="min-height: 28mm;">
-            [Pega aquí la captura del sitio público funcionando con la URL visible]
-        </div>
-    </div>
-
-    <h3>Pasos para completar el despliegue</h3>
-    <table>
-        <tbody>
-            <tr>
-                <td style="width: 8%;"><strong>1</strong></td>
-                <td>Creación de la cuenta y del sitio con subdominio gratuito.</td>
-            </tr>
-            <tr>
-                <td><strong>2</strong></td>
-                <td>Creación de la base de datos remota y anotación de host, usuario y contraseña.</td>
-            </tr>
-            <tr>
-                <td><strong>3</strong></td>
-                <td>Importación de las tablas <code>publicadores</code>, <code>tiendas</code> y <code>titulos</code>.</td>
-            </tr>
-            <tr>
-                <td><strong>4</strong></td>
-                <td>Configuración de credenciales remotas y carga de archivos en <code>htdocs</code>.</td>
-            </tr>
-            <tr>
-                <td><strong>5</strong></td>
-                <td>Prueba de creación, edición y eliminación de registros en producción.</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>Conclusión</h3>
-    <p>
-        BookManager demuestra la integración de una aplicación PHP con una base de datos MySQL
-        real, aplicando programación orientada a objetos, encapsulamiento, PDO con sentencias
-        preparadas y una interfaz administrativa responsive. El despliegue en InfinityFree
-        confirma que el proyecto funciona fuera del entorno local y que las credenciales pueden
-        gestionarse de forma segura.
-    </p>
-
-    <div class="page-footer">
-        <span>BookManager · Informe del proyecto</span>
-        <span>Página 4</span>
     </div>
 </section>
 

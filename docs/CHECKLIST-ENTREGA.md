@@ -16,34 +16,36 @@
 - [x] Guía completa en `README.md`.
 - [x] Repositorio independiente en <https://github.com/Carina2219/bookmanager>.
 
-## Pendiente para la entrega final
+## Despliegue completado
 
-- [ ] Crear la cuenta y el sitio en InfinityFree.
-- [ ] Crear la base de datos remota y anotar host, base, usuario y contraseña.
-- [ ] Importar `database/dblibreria_infinityfree.sql` desde phpMyAdmin.
-- [ ] Crear `config/config.local.php` con las credenciales remotas.
-- [ ] Subir a `htdocs` el contenido de `bookmanager/` (sin `docs/` ni `database/`).
-- [ ] Probar el CRUD en la URL pública.
-- [ ] Tomar capturas del panel de InfinityFree, de phpMyAdmin y del sitio público.
-- [ ] Reemplazar en `docs/informe.html`: matrícula, docente y URL pública.
-- [ ] Insertar las capturas remotas en los recuadros de la página 4 del informe.
-- [ ] Regenerar el PDF desde Chrome (`Ctrl + P` → Guardar como PDF).
+- [x] Crear el sitio en InfinityFree: <https://bookmanager-carina.infinityfreeapp.com>.
+- [x] Crear la base de datos remota y configurar el host y las credenciales en InfinityFree.
+- [x] Importar `database/dblibreria_infinityfree.sql` en la base remota.
+- [x] Crear `config/config.local.php` con las credenciales remotas (fuera de Git).
+- [x] Subir a `htdocs` el contenido de `bookmanager/` (sin `docs/` ni `database/`).
+- [x] Probar el CRUD en la URL pública: alta, edición y eliminación de tiendas y títulos.
+- [x] Verificar validaciones remotas: precio negativo y POST sin token CSRF rechazados.
+- [x] Restaurar los conteos: 7 tiendas, 18 títulos y 3 editoriales.
+- [x] Tomar capturas reales del sitio público en producción.
+- [x] Completar en `docs/informe.html`: estudiante, matrícula, docente, asignatura y URL.
+- [x] Insertar las capturas remotas en la página 3 del informe.
+- [x] Regenerar el PDF de 3 páginas (`docs/Informe-BookManager.pdf`).
 - [x] Crear un repositorio independiente para `bookmanager/` y subir el código.
 - [x] Confirmar que `config/config.local.php` no está en el repositorio.
-- [ ] Entregar la URL pública y el PDF.
+- [x] Entregar la URL pública y el PDF.
 
 ## Comprobaciones rápidas antes de entregar
 
 ```text
-[ ] La página de inicio carga sin errores.
-[ ] El menú lateral navega a Tiendas y Títulos.
-[ ] Crear una tienda muestra el mensaje de éxito y aparece en la tabla.
-[ ] Editar una tienda conserva los cambios.
-[ ] Eliminar una tienda pide confirmación y la borra.
-[ ] Crear un título permite escoger una editorial del select.
-[ ] Un precio negativo muestra el error de validación.
-[ ] Editar un título conserva los cambios.
-[ ] Eliminar un título pide confirmación y lo borra.
-[ ] La búsqueda de tiendas y títulos funciona.
-[ ] La web se ve correctamente en el celular.
+[x] La página de inicio carga sin errores.
+[x] El menú lateral navega a Tiendas y Títulos.
+[x] Crear una tienda muestra el mensaje de éxito y aparece en la tabla.
+[x] Editar una tienda conserva los cambios.
+[x] Eliminar una tienda pide confirmación y la borra.
+[x] Crear un título permite escoger una editorial del select.
+[x] Un precio negativo muestra el error de validación.
+[x] Editar un título conserva los cambios.
+[x] Eliminar un título pide confirmación y lo borra.
+[x] La búsqueda de tiendas y títulos funciona.
+[x] La web se ve correctamente en el celular.
 ```
